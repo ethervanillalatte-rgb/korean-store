@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>나의 쇼핑몰</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>🛍️ 국어 쇼핑몰</h1>
+
+    <!-- SVG 배너 -->
+    <svg
+      width="800"
+      height="150"
+      xmlns="http://www.w3.org/2000/svg"
+      style="display: block; margin: 10px auto"
+    >
+      <!-- 배경 -->
+      <rect width="800" height="150" fill="#a8dadc" rx="15" ry="15" />
+
+      <!-- 책 아이콘 -->
+      <rect x="50" y="40" width="50" height="70" fill="#457b9d" rx="5" ry="5" />
+      <line x1="50" y1="40" x2="100" y2="40" stroke="#1d3557" stroke-width="3" />
+      <line x1="50" y1="110" x2="100" y2="110" stroke="#1d3557" stroke-width="3" />
+      <line x1="75" y1="40" x2="75" y2="110" stroke="#1d3557" stroke-width="2" />
+
+      <!-- 연필 아이콘 -->
+      <polygon points="700,40 720,60 670,110 650,90" fill="#f4a261" />
+      <rect x="645" y="85" width="10" height="30" fill="#e76f51" />
+      <line x1="670" y1="110" x2="680" y2="120" stroke="#e76f51" stroke-width="3" />
+
+      <!-- 텍스트 -->
+      <text
+        x="130"
+        y="95"
+        font-family="Nanum Gothic, Arial, sans-serif"
+        font-size="60"
+        fill="#1d3557"
+        font-weight="700"
+      >
+        국어 쇼핑몰
+      </text>
+    </svg>
+
+    <!-- 음악 재생 버튼 추가 -->
+    <button
+      id="play-music-btn"
+      style="margin: 10px; padding: 10px 20px; font-size: 16px; cursor: pointer;"
+    >
+      음악 재생 ▶️
+    </button>
+  </header>
+
+  <main>
+    <section class="product-list">
+      <article class="product">
+        <img src="https://via.placeholder.com/200" alt="상품 1" />
+        <h2>국어책</h2>
+        <p>₩12,000</p>
+        <button
+          onclick="showDetail('국어책', 12000, '기초부터 탄탄하게 배우는 국어책입니다.')"
+        >
+          구매하기
+        </button>
+      </article>
+
+      <article class="product">
+        <img src="https://via.placeholder.com/200" alt="상품 2" />
+        <h2>노트북 파우치</h2>
+        <p>₩18,000</p>
+        <button
+          onclick="showDetail('노트북 파우치', 18000, '노트북을 안전하게 보호하는 실용적인 파우치입니다.')"
+        >
+          구매하기
+        </button>
+      </article>
+    </section>
+
+    <!-- 상세 설명 영역 -->
+    <section
+      id="product-detail"
+      style="
+        margin-top: 30px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        display: none;
+        max-width: 600px;
+      "
+    >
+      <h2 id="detail-name"></h2>
+      <p id="detail-price" style="font-weight: bold"></p>
+      <p id="detail-description"></p>
+      <button
+        id="detail-add-cart-btn"
+        style="
+          padding: 10px 20px;
+          background-color: #0078ff;
+          color: white;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+        "
+      >
+        장바구니에 담기
+      </button>
+      <button
+        onclick="closeDetail()"
+        style="
+          margin-left: 10px;
+          padding: 10px 20px;
+          background-color: #ccc;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+        "
+      >
+        닫기
+      </button>
+    </section>
+
+    <!-- 장바구니 영역 -->
+    <section
+      id="cart"
+      style="
+        margin-top: 40px;
+        border-top: 2px solid #ccc;
+        padding-top: 20px;
+        max-width: 600px;
+      "
+    >
+      <h2>🛒 장바구니</h2>
+      <ul id="cart-items">
+        <!-- 장바구니 상품 리스트 -->
+      </ul>
+      <p id="total-price" style="font-weight: bold; margin-top: 10px;">
+        총 합계: ₩0
+      </p>
+      <button
+        id="checkout-btn"
+        onclick="checkout()"
+        style="
+          padding: 10px 20px;
+          background-color: #0078ff;
+          color: white;
+          border: none;
+          border-radius: 6px;
+          cursor: pointer;
+          font-size: 16px;
+          display: none;
+        "
+      >
+        결제하기
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 국어 쇼핑몰</p>
+  </footer>
+
+  <!-- 오디오 태그 (보이지 않음) -->
+  <audio
+    id="background-music"
+    src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+  ></audio>
+
+  <script>
+    // 장바구니 배열
+    const cart = [];
+
+    // 음악 재생 관련
+    const music = document.getElementById("background-music");
+    const playBtn = document.getElementById("play-music-btn");
+
+    playBtn.addEventListener("click", () => {
+      if (music.paused) {
+        music.play();
+        playBtn.textContent = "음악 일시정지 ⏸️";
+      } else {
+        music.pause();
+        playBtn.textContent = "음악 재생 ▶️";
+      }
+    });
+
+    // 상세 설명 보이기
+    function showDetail(name, price, description) {
+      const detailSection = document.getElementById("product-detail");
+      document.getElementById("detail-name").textContent = name;
+      document.getElementById("detail-price").textContent = `₩${price.toLocaleString()}`;
+      document.getElementById("detail-description").textContent = description;
+
+      const addCartBtn = document.getElementById("detail-add-cart-btn");
+      addCartBtn.onclick = () => {
+        addToCart(name, price);
+        closeDetail();
+      };
+
+      detailSection.style.display = "block";
+      detailSection.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // 상세 설명 닫기
+    function closeDetail() {
+      document.getElementById("product-detail").style.display = "none";
+    }
+
+    // 장바구니에 상품 추가
+    function addToCart(name, price) {
+      const existingItem = cart.find((item) => item.name === name);
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push({ name, price, quantity: 1 });
+      }
+      alert(`🛒 [${name}] 장바구니에 담겼습니다!`);
+      renderCart();
+    }
+
+    // 장바구니 UI 업데이트
+    function renderCart() {
+      const cartItems = document.getElementById("cart-items");
+      const totalPriceElem = document.getElementById("total-price");
+      const checkoutBtn = document.getElementById("checkout-btn");
+
+      cartItems.innerHTML = "";
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = "<li>장바구니가 비어있습니다.</li>";
+        totalPriceElem.textContent = "총 합계: ₩0";
+        checkoutBtn.style.display = "none";
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item) => {
+        total += item.price * item.quantity;
+
+        const li = document.createElement("li");
+        li.textContent = `${item.name} - ₩${item.price.toLocaleString()} × ${
+          item.quantity
+        }`;
+        cartItems.appendChild(li);
+      });
+
+      totalPriceElem.textContent = `총 합계: ₩${total.toLocaleString()}`;
+      checkoutBtn.style.display = "inline-block";
+    }
+
+    // 결제 처리
+    function checkout() {
+      if (cart.length === 0) {
+        alert("장바구니가 비어있습니다.");
+        return;
+      }
+      alert(
+        `총 ₩${cart
+          .reduce((acc, item) => acc + item.price * item.quantity, 0)
+          .toLocaleString()} 결제 완료! 감사합니다.`
+      );
+      cart.length = 0;
+      renderCart();
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

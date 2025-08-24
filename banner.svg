@@ -1,0 +1,27 @@
+<header>
+  <h1>🛍️ 국어 쇼핑몰</h1>
+  <!-- SVG 배너 직접 삽입 -->
+  <div>
+    <!-- 붙여넣기 -->
+    <svg width="800" height="150" xmlns="http://www.w3.org/2000/svg">
+      <!-- 배경 -->
+      <rect width="800" height="150" fill="#a8dadc" rx="15" ry="15"/>
+
+      <!-- 책 아이콘 (간단한 모양) -->
+      <rect x="50" y="40" width="50" height="70" fill="#457b9d" rx="5" ry="5" />
+      <line x1="50" y1="40" x2="100" y2="40" stroke="#1d3557" stroke-width="3"/>
+      <line x1="50" y1="110" x2="100" y2="110" stroke="#1d3557" stroke-width="3"/>
+      <line x1="75" y1="40" x2="75" y2="110" stroke="#1d3557" stroke-width="2"/>
+
+      <!-- 연필 아이콘 -->
+      <polygon points="700,40 720,60 670,110 650,90" fill="#f4a261" />
+      <rect x="645" y="85" width="10" height="30" fill="#e76f51" />
+      <line x1="670" y1="110" x2="680" y2="120" stroke="#e76f51" stroke-width="3" />
+
+      <!-- 텍스트 -->
+      <text x="130" y="95" font-family="Nanum Gothic, Arial, sans-serif" font-size="60" fill="#1d3557" font-weight="700">
+        국어 쇼핑몰
+      </text>
+    </svg>
+  </div>
+</header>
